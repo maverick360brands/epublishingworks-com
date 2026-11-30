@@ -65,7 +65,8 @@ export function Header() {
           : "bg-white"
       }`}
     >
-      <div className={`mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 xl:gap-6 transition-[height] duration-300 lg:px-8 ${scrolled ? "h-[68px]" : "h-[72px] lg:h-[88px]"}`}>
+      {/* Side padding outside the 1320px column, as the page's sections have it, so the logo lines up with the content. */}
+      <div className={`mx-auto flex max-w-[1384px] items-center justify-between gap-4 px-5 xl:gap-6 transition-[height] duration-300 lg:px-8 ${scrolled ? "h-[68px]" : "h-[72px] lg:h-[88px]"}`}>
         <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
           <Image
             src={site.logo.src}
@@ -73,8 +74,8 @@ export function Header() {
             width={site.logo.width}
             height={site.logo.height}
             priority
-            sizes="240px"
-            className={`h-auto transition-[width] duration-300 ${scrolled ? "w-[180px] xl:w-[200px]" : "w-[180px] xl:w-[230px]"}`}
+            sizes="300px"
+            className={`-ml-1.5 h-auto transition-[width] duration-300 xl:-ml-2 ${scrolled ? "w-[196px] xl:w-[224px]" : "w-[196px] xl:w-[280px]"}`}
           />
         </Link>
 

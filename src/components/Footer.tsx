@@ -13,7 +13,7 @@ export function Footer() {
   const { street, city, region, postalCode } = site.address;
   return (
     <footer className="bg-brand text-white">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.1fr] lg:px-8">
+      <div className="mx-auto grid max-w-[1384px] gap-12 px-5 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.1fr] lg:px-8">
         <div className="max-w-[380px]">
           <Link href="/" aria-label={`${site.name} home`}>
             <Image src={site.logoReversed.src} alt={site.name} width={site.logoReversed.width} height={site.logoReversed.height} sizes="230px" className="h-auto w-[230px]" />
@@ -27,8 +27,8 @@ export function Footer() {
           </Link>
           <SampleNote tone="dark" className="mt-4 !text-[14px]" />
         </div>
-        <nav aria-label="For authors">
-          <h2 className="type-kicker !text-gold">For authors</h2>
+        <nav aria-label="For Authors">
+          <h2 className="type-kicker !text-gold">For Authors</h2>
           <ul className="mt-5 space-y-2.5 text-[16px]">
             {site.footerNav.authors.map((l) => (
               <li key={l.href}>
@@ -52,7 +52,7 @@ export function Footer() {
           </ul>
         </nav>
         <div>
-          <h2 className="type-kicker !text-gold">Talk with us</h2>
+          <h2 className="type-kicker !text-gold">Talk With Us</h2>
           <ul className="mt-5 space-y-3.5 text-[16px] font-medium">
             <li>
               <a href={site.phoneHref} className="group flex items-center gap-3 text-white/85 no-underline hover:text-white">
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1320px] space-y-3 px-5 py-6 text-[14px] text-white/60 lg:px-8">
+        <div className="mx-auto max-w-[1384px] space-y-3 px-5 py-6 text-[14px] text-white/60 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
             <p>
               &copy; Copyright {buildYear} {site.name}. All rights reserved.

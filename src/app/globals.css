@@ -869,3 +869,38 @@
     transform: none;
   }
 }
+
+/* Home featured books (Dustin, 2026-11-30: "Move On Scroll"): on desktop the first row of covers drifts
+   left and the second right while the section scrolls past. The drift fits inside the side margin at every
+   width, so no cover is cut off. Still with reduced motion. */
+@keyframes drift-left {
+  from {
+    translate: var(--drift) 0;
+  }
+  to {
+    translate: calc(var(--drift) * -1) 0;
+  }
+}
+@keyframes drift-right {
+  from {
+    translate: calc(var(--drift) * -1) 0;
+  }
+  to {
+    translate: var(--drift) 0;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .featured-drift {
+      --drift: clamp(20px, calc((100vw - 1320px) / 2 - 16px), 48px);
+    }
+    .featured-drift > li {
+      animation: drift-left linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .featured-drift > li:nth-child(n + 6) {
+      animation-name: drift-right;
+    }
+  }
+}

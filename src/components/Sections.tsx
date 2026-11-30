@@ -12,13 +12,13 @@ import { faqs, testimonial, type Testimonial as T } from "@/lib/site";
 // About, FAQ), kept in one place so they stay identical everywhere.
 
 const STEPS = [
-  { title: "Submit your manuscript", text: "Send us your manuscript, or a few sample chapters, for review.", href: "/submit-your-manuscript/" },
-  { title: "Get published", text: "We handle the details. You watch your book come to life." },
-  { title: "Earn more royalties", text: "See higher royalties and your book in more hands." },
+  { title: "Submit Your Manuscript", text: "Send us your manuscript, or a few sample chapters, for review.", href: "/submit-your-manuscript/" },
+  { title: "Get Published", text: "We handle the details. You watch your book come to life." },
+  { title: "Earn More Royalties", text: "See higher royalties and your book in more hands." },
 ];
 
 /** "Three easy steps to your roadmap…": a real sequence, so it is numbered. */
-export function ThreeSteps({ kicker = "Three easy steps to", heading = "Your roadmap to becoming a published author lickety-split", className = "" }: { kicker?: string; heading?: string; className?: string }) {
+export function ThreeSteps({ kicker = "Three Easy Steps to", heading = "Your Roadmap to Becoming a Published Author Lickety-Split", className = "" }: { kicker?: string; heading?: string; className?: string }) {
   return (
     <section className={`bg-mist px-5 py-20 lg:px-8 lg:py-28 ${className}`}>
       <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -59,7 +59,7 @@ export function ThreeSteps({ kicker = "Three easy steps to", heading = "Your roa
 }
 
 /** The six FAQs, with FAQPage schema. */
-export function FaqSection({ heading = "Frequently asked questions", as: H = "h2", withSchema = true }: { heading?: string; as?: "h1" | "h2"; withSchema?: boolean }) {
+export function FaqSection({ heading = "Frequently Asked Questions", as: H = "h2", withSchema = true }: { heading?: string; as?: "h1" | "h2"; withSchema?: boolean }) {
   const half = Math.ceil(faqs.length / 2);
   return (
     <section id="faq" className="scroll-mt-24 px-5 py-20 lg:px-8 lg:py-28">
@@ -110,7 +110,7 @@ export function TestimonialsPair({ ids = ["jillian-david", "jeanne-glidewell"], 
 }
 
 /** "Transform your writing into profit": the closing band. */
-export function ClosingCta({ heading = "Transform your writing into profit", label = "Start Your Publishing Journey", href = "/submit-your-manuscript/" }: { heading?: string; label?: string; href?: string }) {
+export function ClosingCta({ heading = "Transform Your Writing Into Profit", label = "Start Your Publishing Journey", href = "/submit-your-manuscript/" }: { heading?: string; label?: string; href?: string }) {
   return (
     <section className="bg-gold px-5 py-16 lg:px-8 lg:py-20">
       <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">

@@ -65,7 +65,7 @@ export default async function BlogIndex() {
           {rest.length ? (
             <>
               <h2 id="more-heading" className="type-section !text-[28px] md:!text-[34px]">
-                More articles
+                More Articles
               </h2>
               <ul className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((p) => (

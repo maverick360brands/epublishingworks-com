@@ -46,10 +46,18 @@ spacing, or layout decisions without his direction.
   Small labels in the author page's book list (a book's series or genre) use `.type-label` (13px blue caps),
   not the eyebrow.
 - Menu: "Find Your Fit" opens the submission guidelines; the header button is "Get Started" (Dustin, 2026-11-25).
+- Logo and left edge (Dustin, 2026-11-30: "Larger logo. And move left"): the header logo is 196px, 280px from 1280px
+  wide (224px once scrolled), and its mark lines up with the page content. Every block shares that one left edge: the
+  content column is 1320px with the side padding outside it (`max-w-[1384px]` plus `lg:px-8`, or `max-w-[1320px]`
+  inside a padded section). Don't put the padding inside a 1320px box.
+- Title Case (AP style) for section headings, eyebrows and "see all" links on every page (Dustin, 2026-11-30). Body
+  copy, FAQ questions and blog post titles stay as written.
 - Delight touches (2026-11-25), all off with reduced motion: the authors roll call comes into focus once;
   books reshelve (rise in) after a genre or sort change; the home 80–85% counts up once when scrolled to;
   the thank-you check draws itself and the manuscript illustration settles in; FAQs slide open; "backlist" and
-  "frontlist" on the submission guidelines get a highlighter swipe; the genre shelves fan open on scroll.
+  "frontlist" on the submission guidelines get a highlighter swipe; the genre shelves fan open on scroll; the home
+  featured books' two rows drift apart as the section scrolls by, the first left and the second right, on desktop only
+  (`.featured-drift`, Dustin, 2026-11-30), with more space between the covers.
 - Author portraits (authors page, cards and roll call): grayscale under a light white wash, full color on hover
   or focus (Dustin, 2026-11-25). Not the blue duotone.
 - No counts of authors or books anywhere on the site or in `/llms.txt`: no totals, no counts on genre or series
@@ -57,8 +65,11 @@ spacing, or layout decisions without his direction.
   readers still hear how many results match a search or filter. JSON-LD `numberOfItems` stays.
 - Submission guidelines genre area (`GenreShelves.tsx`; Dustin, 2026-11-25: "make the genre area 5X more
   interesting"): each genre is a shelf of real catalog covers, fanned, linking to that genre on `/books/`; copy
-  verbatim. Each shelf's catalog genre (its covers and its link): `wantedGenres[].genre` in `src/lib/site.ts`. Books whose
-  cover is still a WordPress stand-in ("Coming Soon") are kept off the shelves (`STAND_IN_COVERS`).
+  verbatim. Each shelf's catalog genre (its covers and its link): `wantedGenres[].genre` in `src/lib/site.ts`.
+- Books with only a stand-in cover (a WordPress "Coming Soon" card) are hidden, not shown (Dustin, 2026-11-30):
+  Barbarcia, Liberty Unleashed, The Devil's Caldera and Port City Rat Trap, none with a real cover anywhere yet
+  (migration `20261130_120000_hide_stand_in_covers`, seed `hidden: true`). To bring one back, upload its cover
+  and untick Hidden in the admin. While hidden, their old WordPress image addresses answer 404.
 
 ## Pages
 

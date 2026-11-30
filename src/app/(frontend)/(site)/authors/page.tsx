@@ -48,7 +48,7 @@ export default async function AuthorsPage() {
       {homeTestimonials.length ? (
         <section className="bg-mist px-5 py-20 lg:px-8">
           <div className="mx-auto max-w-[1180px]">
-            <StarsHeading text="Here's what our authors have been saying" />
+            <StarsHeading text="Here's What Our Authors Have Been Saying" />
             <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
               {homeTestimonials.slice(0, 2).map((t) => (
                 <Testimonial key={t.id} t={t} />
@@ -61,7 +61,7 @@ export default async function AuthorsPage() {
       <section className="bg-brand px-5 py-16 lg:px-8">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-[30px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[40px]">Become one of our authors</h2>
+            <h2 className="font-display text-[30px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[40px]">Become One of Our Authors</h2>
             <p className="mt-3 max-w-[560px] text-[18px] text-white/80">New manuscripts and reverted backlist titles are welcome. Our authors earn 80% to 85% royalties.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

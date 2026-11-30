@@ -264,6 +264,7 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
   `/llms.txt`). "Backlist" and "frontlist" are highlighted on the submission guidelines, and its genre cards became
   shelves of real covers. Four books still carry a WordPress stand-in cover: Barbarcia, Liberty Unleashed and The
   Devil's Caldera (gray "Coming Soon") and Port City Rat Trap ("Coming Spring 2024"); upload the real covers in the admin.
+  (Hidden on 2026-11-30, see below.)
 - **SEO check before the switch (2026-11-25), local build.** All 73 WordPress pages answer (72 at the same address,
   the placeholder template by one 301 to `/books/`); all 177 redirect rules answer with their code and land on a live
   page in one hop; all 585 sitemap URLs return 200 with a unique title and description, a canonical on
@@ -276,6 +277,16 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
   portraits). 599 rows are the identical image, 28 the same book with newer art, and the old share image goes to the new one. Not forwarded, by design: 54
   flat files with no counterpart (stock photos, Rise UP titles, five Jo Goodman titles, a Jade Lee box set and Eternal
   Beloved, none in the catalog), 620 files in dated folders and one Thrive theme image.
+- **Home, logo and headings (Dustin, 2026-11-30).**
+  - **Stand-in covers hidden.** No real cover exists for Barbarcia, Liberty Unleashed, The Devil's Caldera or Port
+    City Rat Trap: WordPress has only "Coming Soon" or pre-order cards, and Amazon's full-size image for Port City Rat
+    Trap is the same pre-order card. Dustin chose to hide all four until real covers come in. Their old image addresses
+    answer 404 while they're hidden.
+  - **Logo.** Larger (280px on wide screens, was 230px) and on the content's left edge. Heroes, page banners and the
+    footer moved onto that edge as well (it differed only above 1320px wide).
+  - **Title Case** on section headings, eyebrows and "see all" links on every page.
+  - **Featured books.** More space between the covers; on desktop the first row drifts left and the second right as
+    the section scrolls by.
 
 ## 11. Copy issues spotted (not fixed in the page files; copy is verbatim)
 

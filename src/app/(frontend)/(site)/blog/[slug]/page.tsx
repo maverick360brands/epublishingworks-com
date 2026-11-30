@@ -173,7 +173,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             {post.faqs.length ? (
               <section className="mt-16" aria-labelledby="faq-heading">
                 <h2 id="faq-heading" className="mb-6 font-display text-[28px] font-extrabold tracking-[-0.025em] text-navy md:text-[34px]">
-                  Frequently asked questions
+                  Frequently Asked Questions
                 </h2>
                 <FaqAccordion items={post.faqs} />
               </section>
@@ -253,7 +253,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <div className="mx-auto max-w-[1180px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="related-heading" className="type-section !text-[28px] md:!text-[34px]">
-                Keep reading
+                Keep Reading
               </h2>
               <Link href="/blog/" className="inline-flex items-center gap-2 text-[16px] font-bold text-navy no-underline hover:text-blue">
                 All Articles <ArrowRight className="h-[0.9em] w-[1em]" />
@@ -274,7 +274,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <div className="mx-auto flex max-w-[1180px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[640px]">
             <h2 id="next-step-heading" className="font-display text-[32px] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] md:text-[44px]">
-              Write, publish, prosper
+              Write, Publish, Prosper
             </h2>
             <p className="mt-4 text-[18px] leading-[1.6] text-white/80">
               We handle the business of publishing (covers, sales copy, distribution, and promotion) so you can focus on your next book.

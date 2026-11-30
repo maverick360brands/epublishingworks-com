@@ -59,7 +59,7 @@ export default async function BooksPage() {
       <section className="bg-brand px-5 py-16 lg:px-8">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-[30px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[40px]">Your book belongs here</h2>
+            <h2 className="font-display text-[30px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[40px]">Your Book Belongs Here</h2>
             <p className="mt-3 max-w-[560px] text-[18px] text-white/80">
               Earn 80% to 85% royalties while we handle covers, sales copy, distribution, and promotion.
             </p>

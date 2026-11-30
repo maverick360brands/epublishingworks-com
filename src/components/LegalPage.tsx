@@ -15,8 +15,8 @@ export function LegalPage({ page }: { page: Page }) {
       </section>
       <div className="px-5 py-14 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-[1100px] gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
-          <nav aria-label="On this page" className="self-start lg:sticky lg:top-28">
-            <h2 className="type-kicker">On this page</h2>
+          <nav aria-label="On This Page" className="self-start lg:sticky lg:top-28">
+            <h2 className="type-kicker">On This Page</h2>
             <ol className="mt-4 space-y-2 border-l-2 border-[#e2e8f1] text-[15px]">
               {page.toc.map((t) => (
                 <li key={t.id}>

@@ -79,7 +79,7 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
     <>
       {/* Hero: the book, its title, and the buy buttons. */}
       <section className="bg-brand relative overflow-hidden" lang={es ? "es" : undefined}>
-        <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[minmax(0,400px)_1fr] md:gap-16 md:pb-24 md:pt-16 lg:px-8">
+        <div className="relative mx-auto grid max-w-[1384px] items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[minmax(0,400px)_1fr] md:gap-16 md:pb-24 md:pt-16 lg:px-8">
           <div className="mx-auto w-full max-w-[320px] md:max-w-none">
             <Book3D src={book.cover} alt={`Cover of ${book.title}${authors.length ? ` by ${bookAuthorLabel(c, book)}` : ""}`} width={book.coverWidth} height={book.coverHeight} priority />
           </div>
@@ -207,7 +207,7 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
       {inSeries ? (
         <section className="bg-mist px-5 py-16 lg:px-8" aria-labelledby="series-order">
           <div className="mx-auto max-w-[1320px]">
-            <p className="type-kicker">Reading order</p>
+            <p className="type-kicker">Reading Order</p>
             <h2 id="series-order" className="type-section mt-2 !text-[26px] md:!text-[32px]">
               {book.series} in order
             </h2>
@@ -249,7 +249,7 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
             </ul>
             {author ? (
               <Link href={`${author.url}#books`} className="btn btn-blue mt-10">
-                All books by {author.name}
+                All Books by {author.name}
               </Link>
             ) : null}
           </div>

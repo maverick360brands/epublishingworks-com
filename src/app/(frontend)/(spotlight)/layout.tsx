@@ -9,7 +9,7 @@ export default function SpotlightLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <header className="sticky top-0 z-50 bg-white/75 shadow-[0_1px_0_rgba(12,47,90,0.08)] backdrop-blur-xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[64px] max-w-[1320px] items-center justify-between px-5 lg:px-8">
+        <div className="mx-auto flex h-[64px] max-w-[1384px] items-center justify-between px-5 lg:px-8">
           <Link href="/" aria-label={`${site.name} home`}>
             <Image src={site.logo.src} alt={site.name} width={site.logo.width} height={site.logo.height} sizes="200px" priority className="h-auto w-[170px] sm:w-[200px]" />
           </Link>

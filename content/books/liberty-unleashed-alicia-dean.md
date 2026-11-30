@@ -14,6 +14,8 @@ cover: "/images/books/liberty-unleashed-alicia-dean.jpg"
 coverWidth: 342
 coverHeight: 512
 url: "/liberty-unleashed-alicia-dean/"
+# Only a stand-in "Coming Soon" cover exists (Dustin, 2026-11-30): hidden until the real cover is in.
+hidden: true
 featured: false
 retailers: []
 ---

@@ -58,7 +58,7 @@ export function filesCatalog(): Catalog {
       retailers: (b.retailers ?? []) as Book["retailers"],
       descriptionHtml: String(b.descriptionHtml ?? ""),
       summary: String(b.summary || "") || excerpt(String(b.descriptionHtml ?? "")),
-      hidden: false,
+      hidden: Boolean(b.hidden),
       heroFeatured: r !== null,
       createdAt: stamp,
       updatedAt: stamp,

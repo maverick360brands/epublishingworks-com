@@ -62,7 +62,7 @@ export default async function HomePage() {
       <section className="bg-brand relative isolate overflow-hidden">
         <HeroBookWall columns={columns} className="absolute -right-[20%] -top-[30%] hidden h-[170%] w-[64%] lg:block" />
         <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-navy-deep via-navy-deep/85 to-transparent lg:block" />
-        <div className="relative mx-auto max-w-[1320px] px-5 pb-10 pt-14 sm:pt-20 lg:px-8 lg:pb-[120px] lg:pt-[110px]">
+        <div className="relative mx-auto max-w-[1384px] px-5 pb-10 pt-14 sm:pt-20 lg:px-8 lg:pb-[120px] lg:pt-[110px]">
           <div className="max-w-[580px] xl:max-w-[620px]">
             <h1 className="font-display text-[48px] font-extrabold leading-[0.98] tracking-[-0.04em] text-white sm:text-[64px] lg:text-[80px]">
               Write, Publish, <span className="text-gold">Prosper</span>
@@ -127,8 +127,8 @@ export default async function HomePage() {
             />
           </div>
           <div>
-            <p className="type-kicker">The author-first publisher</p>
-            <h2 className="type-section mt-3">Break free from publishing barriers with our author-first approach</h2>
+            <p className="type-kicker">The Author-First Publisher</p>
+            <h2 className="type-section mt-3">Break Free From Publishing Barriers With Our Author-First Approach</h2>
             <p className="type-lead mt-6 max-w-[620px]">
               Navigating publishing is daunting when low royalties and constant promotional demands pull you away from writing. At {site.name}, we handle the
               business of publishing (distribution, promotion, cover design, and marketing) so you can stay focused on your next book. That&rsquo;s where your career
@@ -146,7 +146,7 @@ export default async function HomePage() {
       {/* Why choose us. */}
       <section className="bg-mist px-5 py-20 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-[1320px]">
-          <h2 className="type-section max-w-[760px]">Why choose {site.name}?</h2>
+          <h2 className="type-section max-w-[760px]">Why Choose {site.name}?</h2>
           <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r) => (
               <li key={r.title} className="group flex flex-col rounded-[28px] bg-white p-8 shadow-[0_1px_2px_rgba(13,31,60,0.06)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(13,31,60,0.45)]">
@@ -159,22 +159,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured books (new on this site). */}
+      {/* Featured books (new on this site). On desktop the two rows drift apart as the section scrolls by
+          (.featured-drift in globals.css); clip keeps the drift from ever widening the page. */}
       {featured.length ? (
-        <section className="px-5 py-20 lg:px-8 lg:py-28" aria-labelledby="featured-books">
+        <section className="overflow-x-clip px-5 py-20 lg:px-8 lg:py-28" aria-labelledby="featured-books">
           <div className="mx-auto max-w-[1320px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="type-kicker">From our authors</p>
+                <p className="type-kicker">From Our Authors</p>
                 <h2 id="featured-books" className="type-section mt-3">
-                  Featured books
+                  Featured Books
                 </h2>
               </div>
               <Link href="/books/" className="inline-flex items-center gap-2 text-[16px] font-bold text-navy no-underline hover:text-blue">
-                All books <ArrowRight className="h-[0.9em] w-[1em]" />
+                All Books <ArrowRight className="h-[0.9em] w-[1em]" />
               </Link>
             </div>
-            <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="featured-drift mt-10 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 sm:gap-x-10 lg:grid-cols-5 lg:gap-x-12 lg:gap-y-16 xl:gap-x-16">
               {featured.map((b) => (
                 <li key={b.slug}>
                   <BookTile
@@ -200,7 +201,7 @@ export default async function HomePage() {
       {homeTestimonials.length ? (
         <section className="bg-mist px-5 py-20 lg:px-8 lg:py-28">
           <div className="mx-auto max-w-[1180px]">
-            <StarsHeading text="Here's what our authors have been saying" />
+            <StarsHeading text="Here's What Our Authors Have Been Saying" />
             <div className="mx-auto mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
               {homeTestimonials.map((t) => (
                 <Testimonial key={t.id} t={t} />
@@ -239,7 +240,7 @@ export default async function HomePage() {
           <div>
             <p className="type-kicker !text-gold">Our Signature Advantage</p>
             <h2 className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white md:text-[40px]">
-              Authors deserve more: more time, more support, and more earnings
+              Authors Deserve More: More Time, More Support, and More Earnings
             </h2>
             <p className="mt-5 max-w-[640px] text-[18px] leading-[1.6] text-white/80">
               We offer an industry-leading royalty payout of 80% to 85%, putting more money in your pocket than other publishers.
@@ -259,7 +260,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1320px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="latest-articles" className="type-section">
-                From the blog
+                From the Blog
               </h2>
               <Link href="/blog/" className="inline-flex items-center gap-2 text-[16px] font-bold text-navy no-underline hover:text-blue">
                 All articles <ArrowRight className="h-[0.9em] w-[1em]" />

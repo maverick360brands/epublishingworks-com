@@ -37,7 +37,7 @@ const help = [
 export default function AdvantagePage() {
   return (
     <>
-      <PageBanner kicker="The ePublishingWorks advantage">Our Signature Advantage</PageBanner>
+      <PageBanner kicker="The ePublishingWorks Advantage">Our Signature Advantage</PageBanner>
 
       {/* Royalties up front. */}
       <section className="px-5 py-20 lg:px-8 lg:py-24">
@@ -49,7 +49,7 @@ export default function AdvantagePage() {
             <p className="mt-3 font-display text-[18px] font-bold text-white">royalty payout to our authors</p>
           </div>
           <div>
-            <h2 className="type-section">At ePublishingWorks!, we believe authors deserve more: more time, more support, and more earnings.</h2>
+            <h2 className="type-section">At ePublishingWorks!, We Believe Authors Deserve More: More Time, More Support, and More Earnings.</h2>
             <div className="type-lead mt-6 max-w-[680px] space-y-4">
               <p>
                 That&rsquo;s why we offer an industry-leading <strong className="font-bold text-navy">royalty payout of 80% to 85%</strong>, putting more money in your pocket
@@ -84,7 +84,7 @@ export default function AdvantagePage() {
             />
           </div>
           <div>
-            <h2 className="type-section">Here&rsquo;s how you can have more time to write. Let us help with the rest.</h2>
+            <h2 className="type-section">Here&rsquo;s How You Can Have More Time to Write. Let Us Help With the Rest.</h2>
             <CheckList className="mt-8" items={help} />
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/submit-your-manuscript/" className="btn btn-gold btn-lg">
@@ -101,7 +101,7 @@ export default function AdvantagePage() {
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <h2 className="type-section">
-              Now let&rsquo;s talk <span className="underline decoration-gold decoration-[6px] underline-offset-[10px]">royalties</span>.
+              Now Let&rsquo;s Talk <span className="underline decoration-gold decoration-[6px] underline-offset-[10px]">Royalties</span>.
             </h2>
             <div className="type-lead mt-8 max-w-[640px] space-y-4">
               <p className="font-bold text-navy">We do all of this while paying you the highest royalties in the industry at 80-85%.</p>
@@ -134,7 +134,7 @@ export default function AdvantagePage() {
 
       <section className="bg-brand px-5 py-16 text-center lg:px-8 lg:py-20">
         <h2 className="mx-auto max-w-[760px] font-display text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white md:text-[44px]">
-          Ready to earn what your writing is worth?
+          Ready to Earn What Your Writing Is Worth?
         </h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/submit-your-manuscript/" className="btn btn-gold btn-lg">

@@ -12,7 +12,7 @@ export function AuthorsHero({ title, intro, faces }: { title: string; intro: str
   const strip = faces.slice(0, 7);
   return (
     <section className="bg-brand relative overflow-hidden">
-      <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-20">
+      <div className="relative mx-auto grid max-w-[1384px] items-center gap-10 px-5 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-20">
         <div>
           <span aria-hidden="true" className="mb-5 block h-[4px] w-14 rounded-full bg-gold" />
           <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]">{title}</h1>

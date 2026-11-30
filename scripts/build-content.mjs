@@ -81,6 +81,8 @@ const books = readCollection("books")
     // Standalone root URL, title then author (e.g. "/spirits-adopted-alice-duncan/").
     url: data.url || "",
     featured: Boolean(data.featured),
+    // Off the site until it's ready (a book with only a stand-in cover); editors un-hide it in the admin.
+    hidden: Boolean(data.hidden),
     retailers: data.retailers || [],
     descriptionHtml: toHtml(body),
     summary: data.summary || "",

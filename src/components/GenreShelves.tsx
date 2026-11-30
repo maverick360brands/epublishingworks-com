@@ -72,18 +72,9 @@ const SPOTS: Record<number, number[]> = {
   5: [0, -1, 1, -2, 2],
 };
 
-// Books whose cover is still a stand-in from WordPress (a gray "Coming Soon" card, or "Coming Spring 2024"):
-// never on a shelf. Drop a slug once its real cover is uploaded in the admin.
-const STAND_IN_COVERS = new Set([
-  "barbarcia-richard-bowker",
-  "liberty-unleashed-alicia-dean",
-  "the-devils-caldera-patrick-astre",
-  "port-city-rat-trap-gerry-boyle",
-]);
-
 /** Covers for each genre: featured and newest first, no book on two shelves, different authors where possible. */
 export function genreShelves(c: Catalog): Shelf[] {
-  const pool = heroBooks(c, Number.MAX_SAFE_INTEGER).filter((b) => b.cover && !STAND_IN_COVERS.has(b.slug));
+  const pool = heroBooks(c, Number.MAX_SAFE_INTEGER).filter((b) => b.cover);
   const used = new Set<string>();
   return wantedGenres.map((g, i) => {
     const want = LAYOUT[i]?.wide ? 5 : 3;

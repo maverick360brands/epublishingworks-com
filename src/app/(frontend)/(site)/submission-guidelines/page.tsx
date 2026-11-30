@@ -28,7 +28,7 @@ export default async function SubmissionGuidelinesPage() {
       <section className="px-5 py-20 lg:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <h2 className="type-section">Partnering with authors for success</h2>
+            <h2 className="type-section">Partnering With Authors for Success</h2>
             <div className="type-lead mt-6 max-w-[660px] space-y-4">
               <p>
                 At ePublishingWorks!, we believe in empowering authors to achieve their goals without sacrificing their passion for storytelling. Whether you&rsquo;re
@@ -70,15 +70,15 @@ export default async function SubmissionGuidelinesPage() {
       {/* What we're looking for. */}
       <section className="bg-mist px-5 py-20 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-[1320px]">
-          <p className="type-kicker">What&rsquo;s in our wheelhouse?</p>
-          <h2 className="type-section mt-3">Here&rsquo;s the type of stuff we really want&hellip;</h2>
+          <p className="type-kicker">What&rsquo;s in Our Wheelhouse?</p>
+          <h2 className="type-section mt-3">Here&rsquo;s the Type of Stuff We Really Want&hellip;</h2>
           <GenreShelves shelves={shelves} />
         </div>
       </section>
 
       <section className="bg-brand px-5 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-[860px] text-center">
-          <h2 className="font-display text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white md:text-[44px]">Getting started is simple</h2>
+          <h2 className="font-display text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white md:text-[44px]">Getting Started Is Simple</h2>
           <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.6] text-white/85">
             If you meet the above criteria and are ready to take the next step in your publishing journey, click the button below. Once we receive your submission, our team
             will carefully review it and respond with clear &ldquo;<strong className="italic text-white">Next Steps</strong>&rdquo; within 2 to 4 business days.
@@ -95,7 +95,7 @@ export default async function SubmissionGuidelinesPage() {
       <section className="px-5 py-20 lg:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div>
-            <h2 className="type-section">Why choose ePublishingWorks?</h2>
+            <h2 className="type-section">Why Choose ePublishingWorks?</h2>
             <p className="type-lead mt-6 max-w-[600px]">
               Unlike traditional publishing houses, we put authors first. With higher royalties, robust promotional support, and a deep commitment to your success, we aim to
               be the publishing partner you can rely on.

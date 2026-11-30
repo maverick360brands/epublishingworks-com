@@ -27,12 +27,12 @@ export default function AboutPage() {
   const jillian = testimonial("jillian-david");
   return (
     <>
-      <PageBanner kicker="About us">About ePublishingWorks!</PageBanner>
+      <PageBanner kicker="About Us">About ePublishingWorks!</PageBanner>
 
       <section className="px-5 py-20 lg:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <h2 className="type-section">Created by authors for authors, because ePublishing Works!</h2>
+            <h2 className="type-section">Created by Authors for Authors, Because ePublishing Works!</h2>
             <div className="type-lead mt-6 max-w-[640px] space-y-4">
               <p className="font-bold text-navy">ePublishingWorks! was born out of a shared vision: to create a publishing house that puts authors first.</p>
               <p>
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="bg-brand px-5 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
           <h2 className="font-display text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-white md:text-[36px]">
-            What began as a bold idea quickly grew into a thriving community.
+            What Began as a Bold Idea Quickly Grew Into a Thriving Community.
           </h2>
           <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((m) => (
@@ -86,7 +86,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <h2 className="type-section !text-[30px] md:!text-[38px]">We do more than publish books. We champion authors.</h2>
+            <h2 className="type-section !text-[30px] md:!text-[38px]">We Do More Than Publish Books. We Champion Authors.</h2>
             <div className="type-lead mt-6 space-y-4">
               <p>
                 <strong className="font-bold text-navy">Our approach is simple yet revolutionary:</strong> we prioritize your success by offering higher royalties, taking
@@ -112,7 +112,7 @@ export default function AboutPage() {
               <Image src={jillian.photo} alt={`Photo of ${jillian.name}`} width={220} height={220} className="mx-auto h-[200px] w-[200px] rounded-full object-cover ring-8 ring-white md:h-[220px] md:w-[220px]" />
             ) : null}
             <div>
-              <h2 className="type-section !text-[28px] md:!text-[34px]">Let&rsquo;s write the next chapter of your career, together.</h2>
+              <h2 className="type-section !text-[28px] md:!text-[34px]">Let&rsquo;s Write the Next Chapter of Your Career, Together.</h2>
               <blockquote className="mt-6 space-y-3 text-[18px] leading-[1.65] text-navy">
                 {jillian.quote.split(/\n\n+/).map((p, i) => (
                   <p key={i}>{p}</p>
@@ -129,7 +129,7 @@ export default function AboutPage() {
         </section>
       ) : null}
 
-      <ThreeSteps kicker="Get started" heading="Three steps to your published book." className="!bg-white" />
+      <ThreeSteps kicker="Get Started" heading="Three Steps to Your Published Book." className="!bg-white" />
 
       <JsonLd
         data={graph(

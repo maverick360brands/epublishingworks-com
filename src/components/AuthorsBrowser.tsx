@@ -67,7 +67,7 @@ export function AuthorsBrowser({ authors, groups }: { authors: DirectoryAuthor[]
   return (
     <div>
       <h2 id="every-author" ref={headingRef} tabIndex={-1} className="sr-only">
-        Find an author
+        Find an Author
       </h2>
       <div className="rounded-[28px] border border-line bg-white p-5 shadow-[0_24px_60px_-40px_rgba(12,47,90,0.45)] sm:p-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -91,7 +91,7 @@ export function AuthorsBrowser({ authors, groups }: { authors: DirectoryAuthor[]
           </p>
           {filtered ? (
             <button type="button" onClick={clear} className="shrink-0 text-[15px] font-semibold text-blue underline decoration-2 underline-offset-4 hover:text-navy">
-              Show all authors
+              Show All Authors
             </button>
           ) : null}
         </div>
@@ -129,7 +129,7 @@ export function AuthorsBrowser({ authors, groups }: { authors: DirectoryAuthor[]
 
         <div role="group" aria-label="Filter authors by genre" className="-mx-5 mt-5 overflow-x-auto px-5 pb-1 sm:-mx-7 sm:px-7 lg:mx-0 lg:overflow-visible lg:px-0">
           <ul className="flex gap-2 py-1 lg:flex-wrap">
-            {chip("all", "All genres")}
+            {chip("all", "All Genres")}
             {groups.map((g) => chip(g, g))}
           </ul>
         </div>

@@ -75,7 +75,7 @@ export function Header() {
             height={site.logo.height}
             priority
             sizes="300px"
-            className={`-ml-1.5 h-auto transition-[width] duration-300 xl:-ml-2 ${scrolled ? "w-[196px] xl:w-[224px]" : "w-[196px] xl:w-[280px]"}`}
+            className={`-ml-1.5 h-auto max-w-none transition-[width] duration-300 xl:-ml-2 ${scrolled ? "w-[196px] xl:w-[224px]" : "w-[196px] xl:w-[280px]"}`}
           />
         </Link>
 

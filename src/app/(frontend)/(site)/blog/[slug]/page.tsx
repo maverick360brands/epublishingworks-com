@@ -286,7 +286,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 Submit Your Manuscript <ArrowRight className="h-[0.9em] w-[1em]" />
               </Link>
               <Link href="/the-advantage/" className="inline-flex items-center gap-2 text-[16px] font-semibold text-white no-underline hover:text-gold">
-                See the ePublishingWorks advantage
+                See the ePublishingWorks Advantage
               </Link>
             </div>
             <SampleNote tone="dark" className="mt-4" />

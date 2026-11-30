@@ -49,7 +49,9 @@ spacing, or layout decisions without his direction.
 - Logo and left edge (Dustin, 2026-11-30: "Larger logo. And move left"): the header logo is 196px, 280px from 1280px
   wide (224px once scrolled), and its mark lines up with the page content. Every block shares that one left edge: the
   content column is 1320px with the side padding outside it (`max-w-[1384px]` plus `lg:px-8`, or `max-w-[1320px]`
-  inside a padded section). Don't put the padding inside a 1320px box.
+  inside a padded section). Don't put the padding inside a 1320px box. The logo files have a transparent margin on
+  the left, so each logo (header, book-page header, footer) takes a small negative margin and `max-w-none` to keep its
+  mark on that edge at its full size.
 - Title Case (AP style) for section headings, eyebrows and "see all" links on every page (Dustin, 2026-11-30). Body
   copy, FAQ questions and blog post titles stay as written.
 - Delight touches (2026-11-25), all off with reduced motion: the authors roll call comes into focus once;

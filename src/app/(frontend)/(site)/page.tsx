@@ -263,7 +263,7 @@ export default async function HomePage() {
                 From the Blog
               </h2>
               <Link href="/blog/" className="inline-flex items-center gap-2 text-[16px] font-bold text-navy no-underline hover:text-blue">
-                All articles <ArrowRight className="h-[0.9em] w-[1em]" />
+                All Articles <ArrowRight className="h-[0.9em] w-[1em]" />
               </Link>
             </div>
             <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

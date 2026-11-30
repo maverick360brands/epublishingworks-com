@@ -101,7 +101,7 @@ export default function AdvantagePage() {
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <h2 className="type-section">
-              Now Let&rsquo;s Talk <span className="underline decoration-gold decoration-[6px] underline-offset-[10px]">royalties</span>.
+              Now Let&rsquo;s Talk <span className="underline decoration-gold decoration-[6px] underline-offset-[10px]">Royalties</span>.
             </h2>
             <div className="type-lead mt-8 max-w-[640px] space-y-4">
               <p className="font-bold text-navy">We do all of this while paying you the highest royalties in the industry at 80-85%.</p>

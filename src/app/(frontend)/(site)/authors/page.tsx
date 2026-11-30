@@ -59,12 +59,12 @@ export default async function AuthorsPage() {
       ) : null}
 
       <section className="bg-brand px-5 py-16 lg:px-8">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-display text-[30px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[40px]">Become One of Our Authors</h2>
             <p className="mt-3 max-w-[560px] text-[18px] text-white/80">New manuscripts and reverted backlist titles are welcome. Our authors earn 80% to 85% royalties.</p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:shrink-0">
             <Link href="/submit-your-manuscript/" className="btn btn-gold btn-lg">
               Submit Your Manuscript <ArrowRight />
             </Link>

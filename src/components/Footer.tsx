@@ -16,7 +16,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1384px] gap-12 px-5 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.1fr] lg:px-8">
         <div className="max-w-[380px]">
           <Link href="/" aria-label={`${site.name} home`}>
-            <Image src={site.logoReversed.src} alt={site.name} width={site.logoReversed.width} height={site.logoReversed.height} sizes="230px" className="h-auto w-[230px]" />
+            <Image src={site.logoReversed.src} alt={site.name} width={site.logoReversed.width} height={site.logoReversed.height} sizes="230px" className="-ml-1.5 h-auto w-[230px] max-w-none" />
           </Link>
           <p className="mt-6 text-[16px] leading-[1.6] text-white/75">
             Write, publish, prosper. An author-first publisher since 2011: our authors earn 80% to 85% royalties while we handle covers, sales copy, distribution, and

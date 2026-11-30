@@ -132,13 +132,13 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
         <div className={`mx-auto grid gap-12 lg:gap-16 ${hasDescription ? "max-w-[1320px] lg:grid-cols-[1fr_340px]" : "max-w-[560px]"}`}>
           {hasDescription ? (
             <div>
-              <h2 className="type-section !text-[28px] md:!text-[34px]">{es ? "Sobre el libro" : "About the book"}</h2>
+              <h2 className="type-section !text-[28px] md:!text-[34px]">{es ? "Sobre el libro" : "About the Book"}</h2>
               <div className="rich-text book-copy mt-6 max-w-[68ch]" dangerouslySetInnerHTML={{ __html: book.descriptionHtml }} />
             </div>
           ) : null}
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[24px] bg-mist p-6">
-              <h2 className="type-card !text-[18px]">{es ? "Detalles" : "Book details"}</h2>
+              <h2 className="type-card !text-[18px]">{es ? "Detalles" : "Book Details"}</h2>
               <dl className="mt-4 space-y-3 text-[15px]">
                 {author ? (
                   <div className="flex justify-between gap-4">
@@ -209,7 +209,7 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
           <div className="mx-auto max-w-[1320px]">
             <p className="type-kicker">Reading Order</p>
             <h2 id="series-order" className="type-section mt-2 !text-[26px] md:!text-[32px]">
-              {book.series} in order
+              {book.series} in Order
             </h2>
             <ol className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
               {series.map((b) => (
@@ -239,7 +239,7 @@ export default async function BookSpotlightPage({ params }: PageProps<"/[book]">
       {more.length ? (
         <section className={`px-5 py-16 lg:px-8 ${inSeries ? "" : "bg-mist"}`}>
           <div className="mx-auto max-w-[1320px]">
-            <h2 className="type-section !text-[26px] md:!text-[30px]">More from {bookAuthorLabel(c, book)}</h2>
+            <h2 className="type-section !text-[26px] md:!text-[30px]">More From {bookAuthorLabel(c, book)}</h2>
             <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
               {more.map((b) => (
                 <li key={b.slug}>

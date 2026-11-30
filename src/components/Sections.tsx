@@ -82,8 +82,8 @@ export function FaqSection({ heading = "Frequently Asked Questions", as: H = "h2
   );
 }
 
-/** "Our authors have a lot to say!": two testimonials and the two buttons. */
-export function TestimonialsPair({ ids = ["jillian-david", "jeanne-glidewell"], heading = "Our authors have a lot to say!" }: { ids?: string[]; heading?: string }) {
+/** "Our Authors Have a Lot to Say!": two testimonials and the two buttons. */
+export function TestimonialsPair({ ids = ["jillian-david", "jeanne-glidewell"], heading = "Our Authors Have a Lot to Say!" }: { ids?: string[]; heading?: string }) {
   const items = ids.map(testimonial).filter((t): t is T => Boolean(t));
   if (!items.length) return null;
   return (
@@ -113,9 +113,9 @@ export function TestimonialsPair({ ids = ["jillian-david", "jeanne-glidewell"], 
 export function ClosingCta({ heading = "Transform Your Writing Into Profit", label = "Start Your Publishing Journey", href = "/submit-your-manuscript/" }: { heading?: string; label?: string; href?: string }) {
   return (
     <section className="bg-gold px-5 py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
         <h2 className="max-w-[720px] font-display text-[34px] font-extrabold leading-[1.04] tracking-[-0.03em] text-navy md:text-[48px]">{heading}</h2>
-        <div className="flex shrink-0 flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 lg:shrink-0">
           <Link href={href} className="btn btn-blue btn-lg">
             {label} <ArrowRight />
           </Link>

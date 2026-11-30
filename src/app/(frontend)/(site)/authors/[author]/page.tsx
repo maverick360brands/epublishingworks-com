@@ -168,11 +168,11 @@ export default async function AuthorPage({ params }: PageProps<"/authors/[author
       </section>
 
       <section className="bg-brand px-5 py-16 lg:px-8">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="max-w-[640px] font-display text-[28px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[36px]">
             Join {author.name} as an {site.name} Author
           </h2>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:shrink-0">
             <Link href="/submit-your-manuscript/" className="btn btn-gold btn-lg">
               Submit Your Manuscript <ArrowRight />
             </Link>

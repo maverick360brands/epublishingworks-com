@@ -13,7 +13,7 @@ export type InlineCta = {
 };
 
 const forAuthors: Omit<InlineCta, "after"> = {
-  heading: "Have a manuscript, or a backlist with its rights back?",
+  heading: "Have a Manuscript, or a Backlist With Its Rights Back?",
   text: "Send it to us for review. We handle covers, sales copy, distribution, and promotion, so you can keep writing.",
   cta: { label: "Submit Your Manuscript", href: "/submit-your-manuscript/" },
   note: "80% to 85% royalties for our authors",
@@ -22,13 +22,13 @@ const forAuthors: Omit<InlineCta, "after"> = {
 
 const byCategory: Record<string, Omit<InlineCta, "after">> = {
   "Royalties & Rights": {
-    heading: "See what an author-first royalty looks like",
+    heading: "See What an Author-First Royalty Looks Like",
     text: "ePublishingWorks pays our authors 80% to 85% royalties, and we take care of the business of publishing so you can write the next book.",
     cta: { label: "Our Signature Advantage", href: "/the-advantage/" },
     note: "Backlist titles welcome once the rights have reverted",
   },
   "For Readers": {
-    heading: "Looking for your next read?",
+    heading: "Looking for Your Next Read?",
     text: "Browse every ePublishingWorks book by genre, author, or series, with links to your favorite store.",
     cta: { label: "Browse the Books", href: "/books/" },
     note: "Mystery, cozy mystery, historical romance, and more",

@@ -52,7 +52,7 @@ export function LostContent() {
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
             <p className="type-kicker !text-gold">Error 404</p>
-            <h1 className="type-display mt-4 text-[44px] text-white sm:text-[60px] lg:text-[72px]">This page isn&rsquo;t on our shelves</h1>
+            <h1 className="type-display mt-4 text-[44px] text-white sm:text-[60px] lg:text-[72px]">This Page Isn&rsquo;t on Our Shelves</h1>
             <p className="type-lead mt-8 max-w-[560px] text-white/85">
               The page you were looking for has moved or no longer exists. Search the catalog, or start from one of the pages below.
             </p>
@@ -84,13 +84,13 @@ export function LostContent() {
       </section>
       <section className="px-5 py-16 lg:px-8">
         <div className="mx-auto max-w-[1320px]">
-          <h2 className="type-card">Popular places to start</h2>
+          <h2 className="type-card">Popular Places to Start</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { href: "/books/", t: "Browse the books", d: "Mysteries, romance, and more, by genre." },
-              { href: "/authors/", t: "Meet our authors", d: "Every author, A to Z." },
-              { href: "/submit-your-manuscript/", t: "Submit a manuscript", d: "New books and reverted backlists." },
-              { href: "/blog/", t: "Read the blog", d: "Advice for authors, guides for readers." },
+              { href: "/books/", t: "Browse the Books", d: "Mysteries, romance, and more, by genre." },
+              { href: "/authors/", t: "Meet Our Authors", d: "Every author, A to Z." },
+              { href: "/submit-your-manuscript/", t: "Submit a Manuscript", d: "New books and reverted backlists." },
+              { href: "/blog/", t: "Read the Blog", d: "Advice for authors, guides for readers." },
             ].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="group block h-full rounded-[24px] bg-mist p-6 no-underline transition-transform hover:-translate-y-1">

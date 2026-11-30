@@ -77,7 +77,7 @@ export function toBookData(f: ContentFile, authorIds: number[], coverId: number)
     // The WordPress page's own search description (Yoast), where it had one.
     seo: { title: "", description: String(f.data.seoDescription || ""), image: null },
     heroFeatured: Boolean(f.data.featured),
-    hidden: false,
+    hidden: Boolean(f.data.hidden),
   };
 }
 

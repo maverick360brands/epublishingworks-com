@@ -14,6 +14,8 @@ cover: "/images/books/the-devils-caldera-patrick-astre.jpg"
 coverWidth: 342
 coverHeight: 512
 url: "/the-devils-caldera-patrick-astre/"
+# Only a stand-in "Coming Soon" cover exists (Dustin, 2026-11-30): hidden until the real cover is in.
+hidden: true
 featured: false
 retailers: []
 ---

@@ -60,10 +60,10 @@ export default async function AuthorPage({ params }: PageProps<"/authors/[author
   return (
     <>
       <section className="bg-brand relative overflow-hidden">
-        <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-14 pt-8 md:grid-cols-[300px_1fr] md:gap-14 md:pb-20 md:pt-12 lg:px-8">
+        <div className="relative mx-auto grid max-w-[1384px] items-center gap-10 px-5 pb-14 pt-8 md:grid-cols-[300px_1fr] md:gap-14 md:pb-20 md:pt-12 lg:px-8">
           <nav aria-label="Breadcrumb" className="md:col-span-2">
             <Link href="/authors/" className="inline-flex items-center gap-2 text-[14px] font-semibold text-white/75 no-underline hover:text-white">
-              <ArrowRight className="h-3 w-3.5 rotate-180" /> All authors
+              <ArrowRight className="h-3 w-3.5 rotate-180" /> All Authors
             </Link>
           </nav>
           <div className="relative mx-auto w-[220px] md:w-full">
@@ -168,11 +168,11 @@ export default async function AuthorPage({ params }: PageProps<"/authors/[author
       </section>
 
       <section className="bg-brand px-5 py-16 lg:px-8">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="max-w-[640px] font-display text-[28px] font-extrabold uppercase leading-[1.05] tracking-[-0.5px] text-gold md:text-[36px]">
-            Join {author.name} as an {site.name} author
+            Join {author.name} as an {site.name} Author
           </h2>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:shrink-0">
             <Link href="/submit-your-manuscript/" className="btn btn-gold btn-lg">
               Submit Your Manuscript <ArrowRight />
             </Link>

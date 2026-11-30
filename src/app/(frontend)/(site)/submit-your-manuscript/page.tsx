@@ -31,7 +31,7 @@ export default async function SubmitManuscriptPage() {
       <section className="px-5 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="type-section !text-[32px] md:!text-[40px]">Are you ready to take the first step?</h2>
+            <h2 className="type-section !text-[32px] md:!text-[40px]">Are You Ready to Take the First Step?</h2>
             <div className="mt-6 space-y-4 text-[17px] leading-[1.65]">
               <p>
                 At ePublishingWorks!, we believe in empowering authors to achieve their goals without sacrificing their passion for storytelling. Whether you&rsquo;re
@@ -75,7 +75,7 @@ export default async function SubmitManuscriptPage() {
             </p>
             {covers.length ? (
               <div className="mt-10 hidden lg:block">
-                <p className="type-kicker">Some of our authors&rsquo; books</p>
+                <p className="type-kicker">Some of Our Authors&rsquo; Books</p>
                 <ul className="mt-4 grid grid-cols-4 gap-4">
                   {covers.map((b) => (
                     <li key={b.slug}>
@@ -90,7 +90,7 @@ export default async function SubmitManuscriptPage() {
             ) : null}
           </div>
           <div id="submit" className="scroll-mt-28 rounded-[32px] border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(12,47,90,0.45)] sm:p-9 lg:p-11">
-            <h2 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-navy">Submit your manuscript or a sample</h2>
+            <h2 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-navy">Submit Your Manuscript or a Sample</h2>
             <p className="mt-2 text-[15px] text-body">
               Fields marked <span className="text-gold-ink">*</span> are required.
             </p>

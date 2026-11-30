@@ -14,9 +14,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const next = [
-  { href: "/the-advantage/", t: "The ePublishingWorks advantage", d: "80% to 85% royalties, and what we take off your plate." },
-  { href: "/books/", t: "Browse our books", d: "See the covers and sales copy we create for our authors." },
-  { href: "/blog/", t: "Read the blog", d: "Royalties, backlists, book descriptions, and more." },
+  { href: "/the-advantage/", t: "The ePublishingWorks Advantage", d: "80% to 85% royalties, and what we take off your plate." },
+  { href: "/books/", t: "Browse Our Books", d: "See the covers and sales copy we create for our authors." },
+  { href: "/blog/", t: "Read the Blog", d: "Royalties, backlists, book descriptions, and more." },
 ];
 
 export default function ThankYouPage() {
@@ -53,7 +53,7 @@ export default function ThankYouPage() {
 
       <section className="px-5 py-20 lg:px-8">
         <div className="mx-auto max-w-[1100px]">
-          <h2 className="type-card">While you wait</h2>
+          <h2 className="type-card">While You Wait</h2>
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {next.map((l) => (
               <li key={l.href}>

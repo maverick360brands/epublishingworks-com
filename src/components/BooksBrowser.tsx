@@ -128,7 +128,7 @@ export function BooksBrowser({ books }: { books: CatalogBook[] }) {
 
       <div role="group" aria-label="Filter by genre" className="-mx-5 mt-6 overflow-x-auto px-5 pb-2 [scrollbar-width:thin] lg:mx-0 lg:overflow-visible lg:px-0">
         <ul className="flex gap-2 py-1 lg:flex-wrap">
-          {chip("all", "All books")}
+          {chip("all", "All Books")}
           {genres.map(([g]) => chip(g, g))}
         </ul>
       </div>

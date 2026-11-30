@@ -14,6 +14,8 @@ cover: "/images/books/port-city-rat-trap-gerry-boyle.jpg"
 coverWidth: 266
 coverHeight: 425
 url: "/port-city-rat-trap-gerry-boyle/"
+# Only a stand-in "Coming Soon" cover exists (Dustin, 2026-11-30): hidden until the real cover is in.
+hidden: true
 featured: false
 retailers:
   - name: "Amazon"

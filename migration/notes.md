@@ -231,7 +231,7 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
 - **A page for every book (approved by Dustin).** On WordPress, 507 of the 510 books existed only inside their author's page. Each now also has its own page at `/<title>-<author>/` (the pattern of the 3 existing landing pages), with Book schema, buy links, and the series in reading order. Author pages still list every book.
 - **New pages:** `/books/` (full catalog with search and genre filter) and the blog. Nothing else is added at the root.
 - **Titles and descriptions:** core pages keep their live Yoast title and description verbatim, except the FAQ description, which promised answers about royalties and distribution the page doesn't give; it now describes what the page answers. Author, book, and blog pages that had only WordPress default titles ("Name - ePublishingWorks") get descriptive titles ("Name: Books & Biography", "Title by Author").
-- **Headings:** one H1 per page. Submission Guidelines' second H1 ("Getting Started Is Simple") is an H2; Contact's H1 is "We'd love to hear from you." and the form keeps its "Quick Contact" heading.
+- **Headings:** one H1 per page. Submission Guidelines' second H1 ("Getting Started Is Simple") is an H2; Contact's H1 is "We'd Love to Hear From You." and the form keeps its "Quick Contact" heading.
 - **`/thank-you/`** is `noindex` and left out of the sitemap. Its "within 48 hours" line is kept verbatim (it conflicts with "2 to 4 business days" elsewhere; see section 11).
 - **Reviews heading typo** ("some our authors") reads "some of our authors".
 - **Navigation:** Books, Authors, About, The Advantage, Submissions, Blog, Contact (the WordPress menu had About as "Why Choose Us?", The Advantage, Submission Guidelines, and FAQ). FAQ and Reviews are in the footer.
@@ -264,6 +264,7 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
   `/llms.txt`). "Backlist" and "frontlist" are highlighted on the submission guidelines, and its genre cards became
   shelves of real covers. Four books still carry a WordPress stand-in cover: Barbarcia, Liberty Unleashed and The
   Devil's Caldera (gray "Coming Soon") and Port City Rat Trap ("Coming Spring 2024"); upload the real covers in the admin.
+  (Hidden on 2026-11-30, see below.)
 - **SEO check before the switch (2026-11-25), local build.** All 73 WordPress pages answer (72 at the same address,
   the placeholder template by one 301 to `/books/`); all 177 redirect rules answer with their code and land on a live
   page in one hop; all 585 sitemap URLs return 200 with a unique title and description, a canonical on
@@ -276,6 +277,20 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
   portraits). 599 rows are the identical image, 28 the same book with newer art, and the old share image goes to the new one. Not forwarded, by design: 54
   flat files with no counterpart (stock photos, Rise UP titles, five Jo Goodman titles, a Jade Lee box set and Eternal
   Beloved, none in the catalog), 620 files in dated folders and one Thrive theme image.
+- **Home, logo and headings (Dustin, 2026-11-30).**
+  - **Stand-in covers hidden.** No real cover exists for Barbarcia, Liberty Unleashed, The Devil's Caldera or Port
+    City Rat Trap: WordPress has only "Coming Soon" or pre-order cards, and Amazon's full-size image for Port City Rat
+    Trap is the same pre-order card. Dustin chose to hide all four until real covers come in. Their old image addresses
+    answer 404 while they're hidden.
+  - **Logo.** Larger (280px on wide screens, was 230px) and on the content's left edge. Heroes, page banners and the
+    footer moved onto that edge as well (it differed only above 1320px wide).
+  - **Title Case** on section headings, eyebrows, "see all" links and the blog posts' call-out headings on every page,
+    including the Contact and 404 H1s ("We'd Love to Hear From You.", "This Page Isn't on Our Shelves"). Titles and
+    descriptions are unchanged.
+  - **Tablets.** The button pairs beside a heading in the gold and closing bands (about 768–1023px wide) were cut off on
+    the right; the heading now sits above them until desktop width, as on phones.
+  - **Featured books.** More space between the covers; on desktop the first row drifts left and the second right as
+    the section scrolls by.
 
 ## 11. Copy issues spotted (not fixed in the page files; copy is verbatim)
 

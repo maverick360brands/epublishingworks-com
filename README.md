@@ -74,7 +74,7 @@ Admin → Users → Create New. Enter their email and a temporary password, and 
 | Manuscript submission | `/submit-your-manuscript/` | `/api/manuscript/` | Same questions as the Thrive form. The file (.pdf, .doc, .docx, .zip, up to 20 MB) uploads from the browser straight to a private Vercel Blob store under `manuscripts/`. The email links to `/api/manuscript/file/`, which serves the file only to an editor signed in to the admin (others are sent to the sign-in page). |
 | Contact | `/contact/` | `/api/contact/` | |
 
-Both forms email the team through Resend (the manuscript form then sends the visitor to `/thank-you/`; the contact form thanks them in place). Spam: the controller used on bluetowerroofs.com and the Orion site, copied into `src/lib/spam/` and adapted for a publisher (no Turnstile on this site, by Dustin's decision). In order: a same-site check, a per-IP rate limit (5 a minute), bot traps (honeypot, a form sent under 2.5 s after it appeared, a junk phone number, digits in a name, a random-string message: all get a quiet "ok"), pitch rules on the free-text answers (author and reader words pull the score down), and, when `ANTHROPIC_API_KEY` is set, a Claude check of anything the rules didn't settle. Flagged submissions never reach the team; they go to `SPAM_TO_EMAIL` marked `[spam]` if it's set. Each manuscript submission gets a 30-minute signed ticket that the upload and the form both require, so the upload route only hands out Blob tokens to the site's own form. Without `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, submissions are logged and still accepted (so staging works). Subjects sent off production start with `[staging]`.
+Both forms email the team through Resend (the manuscript form then sends the visitor to `/thank-you/`; the contact form thanks them in place). Spam: the controller used on bluetowerroofs.com and the Orion site, copied into `src/lib/spam/` and adapted for a publisher (no Turnstile on this site, by Dustin's decision). In order: a same-site check, a per-IP rate limit (5 a minute), bot traps (honeypot, a form sent under 2.5 s after it appeared, a junk phone number, digits in a name, a random-string message: all get a quiet "ok"), pitch rules on the free-text answers (author and reader words pull the score down), and, when `ANTHROPIC_API_KEY` is set, a Claude check of anything the rules didn't settle. Flagged submissions never reach the team; they go to `SPAM_TO_EMAIL` marked `[spam]` if it's set. Each manuscript submission gets a 30-minute signed ticket that the upload and the form both require, so the upload route only hands out Blob tokens to the site's own form. Only the live site (a production deployment reached on epublishingworks.com or www) emails the team (`CONTACT_TO_EMAIL`, with `CONTACT_BCC_EMAIL` copied); staging, previews, the private vercel.app production address and local builds email `CONTACT_BCC_EMAIL` alone, with subjects starting `[staging]`. Without `RESEND_API_KEY` or a recipient, submissions are logged and still accepted (so staging works).
 
 ## SEO and AEO features
 
@@ -92,9 +92,10 @@ Both forms email the team through Resend (the manuscript form then sends the vis
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin. Defaults to `https://epublishingworks.com`. |
-| `NEXT_PUBLIC_GA_ID` | Google tag ID, Production only. The WordPress site uses `GT-K4VMCWDN`. |
+| `NEXT_PUBLIC_GA_ID` | Google tag ID, Production only (`GT-K4VMCWDN`, carried over from WordPress). Loads only on epublishingworks.com and www. |
 | `RESEND_API_KEY` | Sends form email through Resend. |
-| `CONTACT_TO_EMAIL` | Comma-separated recipients for form submissions. |
+| `CONTACT_TO_EMAIL` | Production only. Comma-separated team recipients; used only on the live domain. |
+| `CONTACT_BCC_EMAIL` | Production and Preview. Copied on live submissions; the only recipient everywhere else. |
 | `CONTACT_FROM_EMAIL` | Optional sender, e.g. `ePublishingWorks Website <website@epublishingworks.com>` (the domain must be verified in Resend). |
 | `DATABASE_URL` | Neon Postgres for the CMS. Set by the Neon integration. |
 | `PAYLOAD_SECRET` | Long random string that secures admin sign-ins and signs form tickets (`openssl rand -hex 32`). Required: the build fails without it. |
@@ -105,13 +106,13 @@ Both forms email the team through Resend (the manuscript form then sends the vis
 | `SITE_PASSWORD` | Optional. While set, every page asks for this password first (the admin keeps its own sign-in). |
 | `ROUTE_MANIFEST_TTL_MS` | Optional. How often the proxy refreshes its address table, in milliseconds (default 30000). |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_WORKSPACE_ID` | Optional Claude check in the spam filter (this site's own key). `SPAM_FILTER=off` turns the rules and AI check off; `SPAM_AI_MODEL` overrides the model. |
-| `SPAM_TO_EMAIL` | Optional. Where flagged submissions go, marked `[spam]`, so a false positive is never lost. |
+| `SPAM_TO_EMAIL` | Production and Preview. Where flagged submissions go, marked `[spam]`, so a false positive is never lost; never the team. |
 | `CONTENT_SOURCE` | Previews only: `files` serves the compiled Markdown instead of the CMS (no database; the admin doesn't work; pages send `noindex`). Remove it once the database is connected. |
 
 ## Launch checklist
 
 - **Vercel project** `epublishingworks-com` (created, Maverick360 team, Vercel Authentication on): connect the Neon and Blob stores, set `PAYLOAD_SECRET` and `ADMIN_SETUP_EMAIL`, then **delete `CONTENT_SOURCE`** (the preview runs without a database until then; the build refuses files mode once a real domain is attached). Make `main` the repo's default and production branch.
-- **Resend:** verify the sending domain and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+- **Resend:** verify the sending domain and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (Production only), `CONTACT_BCC_EMAIL` and optionally `CONTACT_FROM_EMAIL`. Keep the addresses in Vercel only (the repo is public).
 - **Spam filter:** set `ANTHROPIC_API_KEY` (and `ANTHROPIC_WORKSPACE_ID` if the key isn't workspace-scoped) in Production for the Claude check, and `SPAM_TO_EMAIL` for flagged submissions.
 - **Admin:** after the first production deploy, create the first user at `/admin/` with the `ADMIN_SETUP_EMAIL` address, then add the editors.
 - **Catalog review:** read `migration/catalog-report.md` (books without buy links, genre judgment calls, anything the extraction couldn't resolve).

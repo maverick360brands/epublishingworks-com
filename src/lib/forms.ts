@@ -1,10 +1,14 @@
 // Shared server-side helpers for the site's forms (manuscript submission and contact).
 // Spam: the same-site check here, then the spam controller in src/lib/spam/ (rate limit, bot traps,
 // pitch rules, optional Claude check), the one used on bluetowerroofs.com and the Orion site.
-// Email goes out through Resend (https://resend.com) once RESEND_API_KEY and CONTACT_TO_EMAIL are
-// set. Without them the submission is logged and still accepted, so staging and the form tests
-// work before email is configured. Every subject sent off production is tagged [staging].
+// Email goes out through Resend (https://resend.com) once RESEND_API_KEY and a recipient are set.
+// Only a production deployment answering on the site's own domain sends to the team
+// (CONTACT_TO_EMAIL, with CONTACT_BCC_EMAIL copied). Everywhere else (staging, previews, the private
+// *.vercel.app production address, local builds) sends to CONTACT_BCC_EMAIL alone, tagged [staging],
+// so a test never reaches the team. Without a key or a recipient the submission is logged and still
+// accepted, so staging and the form tests work before email is configured.
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { isProductionHost } from "@/lib/hosts";
 
 export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -32,12 +36,34 @@ export const rowsToHtml = (rows: [string, string][]) =>
     .map(([k, v]) => `<p><strong>${escapeHtml(k)}:</strong><br>${escapeHtml(v).replace(/\n/g, "<br>")}</p>`)
     .join("");
 
-export async function sendFormEmail({ subject, html, replyTo, to: toOverride }: { subject: string; html: string; replyTo?: string; to?: string }): Promise<"sent" | "logged" | "failed"> {
+const list = (s: string | undefined) => (s ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+
+/** A real visitor's submission: a production deployment, reached on epublishingworks.com or www. */
+export const isLiveRequest = (host: string | null | undefined, env: NodeJS.ProcessEnv = process.env) =>
+  env.VERCEL_ENV === "production" && isProductionHost(host);
+
+/**
+ * Who a form email goes to. A live request (see isLiveRequest): the team (CONTACT_TO_EMAIL), with
+ * CONTACT_BCC_EMAIL copied. Anything else: CONTACT_BCC_EMAIL alone, never the team. An explicit `to`
+ * (the spam inbox) goes there alone.
+ */
+export function formRecipients(
+  toOverride: string | undefined,
+  { host, env = process.env }: { host?: string | null; env?: NodeJS.ProcessEnv } = {},
+): { to: string[]; bcc: string[] } {
+  if (toOverride !== undefined) return { to: list(toOverride), bcc: [] };
+  const copy = list(env.CONTACT_BCC_EMAIL);
+  if (!isLiveRequest(host, env)) return { to: copy, bcc: [] };
+  const team = list(env.CONTACT_TO_EMAIL);
+  return team.length ? { to: team, bcc: copy } : { to: copy, bcc: [] };
+}
+
+export async function sendFormEmail({ subject, html, replyTo, to: toOverride, host }: { subject: string; html: string; replyTo?: string; to?: string; host: string | null }): Promise<"sent" | "logged" | "failed"> {
   const key = process.env.RESEND_API_KEY;
-  const to = toOverride ?? process.env.CONTACT_TO_EMAIL;
-  const tagged = process.env.VERCEL_ENV === "production" ? subject : `[staging] ${subject}`;
-  if (!key || !to) {
-    console.info(`[forms] email not configured (RESEND_API_KEY, CONTACT_TO_EMAIL); submission logged: ${tagged}`);
+  const { to, bcc } = formRecipients(toOverride, { host });
+  const tagged = isLiveRequest(host) ? subject : `[staging] ${subject}`;
+  if (!key || !to.length) {
+    console.info(`[forms] email not configured (RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_BCC_EMAIL); submission logged: ${tagged}`);
     return "logged";
   }
   const res = await fetch("https://api.resend.com/emails", {
@@ -45,7 +71,8 @@ export async function sendFormEmail({ subject, html, replyTo, to: toOverride }: 
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL || "ePublishingWorks Website <website@epublishingworks.com>",
-      to: to.split(",").map((s) => s.trim()),
+      to,
+      ...(bcc.length ? { bcc } : {}),
       ...(replyTo ? { reply_to: replyTo } : {}),
       subject: tagged,
       html,
@@ -86,11 +113,11 @@ export function verifyTicket(ticket: string | null | undefined, now = Date.now()
  * it's set, so a false positive is never lost; otherwise only the verdict is logged, never the
  * visitor's words.
  */
-export async function deliverSpam(form: string, subject: string, rows: [string, string][], reasons: string[]) {
+export async function deliverSpam(form: string, subject: string, rows: [string, string][], reasons: string[], host: string | null) {
   const to = process.env.SPAM_TO_EMAIL;
   console.info(`[spam] ${form}: held as spam (${reasons.join("; ")})`);
   if (!to) return;
-  await sendFormEmail({ to, subject: `[spam] ${subject}`, html: `<p><strong>Held as spam:</strong> ${escapeHtml(reasons.join("; "))}</p>${rowsToHtml(rows)}` });
+  await sendFormEmail({ to, host, subject: `[spam] ${subject}`, html: `<p><strong>Held as spam:</strong> ${escapeHtml(reasons.join("; "))}</p>${rowsToHtml(rows)}` });
 }
 
 /** FormData as a plain object for the bot traps (repeated fields joined). */

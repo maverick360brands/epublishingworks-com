@@ -124,7 +124,7 @@ Confirmation page: `/thank-you/` (H1 "Success!", "Thank you for your submission 
 
 | ID | What | Where found |
 |---|---|---|
-| **GT-K4VMCWDN** | Google tag (gtag.js), added by Google Site Kit ("Google Analytics snippet added by Site Kit"), with `linker` for epublishingworks.com | `<head>` of every page: `googletagmanager.com/gtag/js?id=GT-K4VMCWDN`. The GA4 measurement ID (`G-…`) behind this Google tag is not in the source; look it up in Site Kit / GA admin and use it for `NEXT_PUBLIC_GA_ID`. |
+| **GT-K4VMCWDN** | Google tag (gtag.js), added by Google Site Kit ("Google Analytics snippet added by Site Kit"), with `linker` for epublishingworks.com | `<head>` of every page: `googletagmanager.com/gtag/js?id=GT-K4VMCWDN`. Carried over as is (Dustin, 2026-12-03): `NEXT_PUBLIC_GA_ID=GT-K4VMCWDN` in Vercel Production, loaded only on epublishingworks.com and www. Site Kit's content events (read time, scroll) aren't rebuilt. |
 | Site Kit content events | `googlesitekit-events-provider-content-events` script (read-time/scroll events through gtag) | every page |
 | `imiJzeMIxugvG_OLrrWL9IVqiQQ_Wyi9cPElAQOsm8o` | `google-site-verification` meta tag (Search Console) | every page `<head>`; keep it on the new site unless the property is DNS-verified |
 | none | No Google Tag Manager container (no `GTM-`), no Meta/Facebook pixel, no LinkedIn/TikTok/Pinterest/Bing/Hotjar/Clarity, no AdSense | checked all 74 pages |
@@ -320,3 +320,16 @@ Because `/apprentice-registration-page/` is indexable and in the sitemap, Google
 - `migration/pages/`: `home.md`, `about.md`, `the-advantage.md`, `submission-guidelines.md`, `submit-your-manuscript.md`, `frequently-asked-questions.md`, `reviews.md`, `contact.md`, `thank-you.md`, `blog.md`, `authors.md`, `faqs.json`
 - `content/site/testimonials.json`, `content/pages/privacy-policy.md`
 - `public/images/site/`: 15 logo/brand files (see brand.md), 8 section photos (`author-*.jpg`), 16 cover/mockup images (`cover-*.jpg`), `book-shadow.png`, `social-share.jpg`, and `testimonials/` (6 photos). Covers in the Home and Submit carousels are saved here as page images; the book migration may keep its own copies.
+
+## 14. Launch setup (2026-12-03)
+
+- **Form email:** the live site (production, on epublishingworks.com or www) sends to Anna with Dustin's ePW
+  address BCC'd; staging, previews and the private vercel.app production address send to the BCC address alone,
+  tagged `[staging]`. Flagged spam goes to Dustin's ePW address only, never to Anna (Dustin's answers,
+  2026-12-03; the spam rule in CLAUDE.md). The addresses live in Vercel env only (this repo is public).
+- **Resend:** epublishingworks.com added as a sending domain (us-east-1). Its DKIM, SPF and bounce records live on
+  the `resend._domainkey`, `send` and `rsend` subdomains, so they don't touch the domain's own mail records.
+  Dustin adds them at SiteGround and puts `RESEND_API_KEY` in Vercel.
+- **Google tag:** GT-K4VMCWDN carried over (see section 5).
+- **Go-live order (Dustin):** as soon as form email works, the domain is attached in Vercel and the apex and www
+  records change at SiteGround.

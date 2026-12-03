@@ -85,7 +85,12 @@ Thrive Apprentice course URLs were dropped on purpose (no course); see `migratio
 
 - Forms: manuscript submission (`/submit-your-manuscript/`, with file upload to a private Vercel Blob store,
   `MANUSCRIPTS_READ_WRITE_TOKEN`; the email links to `/api/manuscript/file/`, which only signed-in editors can open) and contact
-  (`/contact/`). Both email the team through Resend. TODO(dustin): recipient addresses (`CONTACT_TO_EMAIL`).
+  (`/contact/`). Both email through Resend (Dustin, 2026-12-03): a production deployment reached on
+  epublishingworks.com or www sends to Anna (`CONTACT_TO_EMAIL`, Production only) with Dustin's ePW address BCC'd
+  (`CONTACT_BCC_EMAIL`). Everything else (staging, previews, the private vercel.app production address) sends to
+  the BCC address alone, tagged `[staging]` (`formRecipients()` in `src/lib/forms.ts`). The repo is public: keep
+  the addresses in Vercel env only, never in committed files. Sender domain epublishingworks.com added in Resend
+  2026-12-03 (its DNS records go at SiteGround). TODO(dustin): `RESEND_API_KEY` in Vercel Production and Preview.
 - Every "Submit Your Manuscript" CTA has a "Start With a Sample" partner (`src/components/SampleCta.tsx`; the one
   exception is the compact button in the desktop header, where there's no room; the phone menu has both), which opens
   the form with "Sample chapters" chosen; the form asks what's being sent and needs a file only for the full
@@ -96,11 +101,12 @@ Thrive Apprentice course URLs were dropped on purpose (no course); see `migratio
   and the Orion site. Copied into `src/lib/spam/` and adapted (no import or shared module): same-site check, rate
   limit (5 a minute per IP), bot traps (honeypot, `_t` under 2.5 s, junk phone, digits in names, random strings),
   pitch rules with publishing vocabulary, optional Claude check (`ANTHROPIC_API_KEY`, this site's own key).
-  Flagged submissions go to `SPAM_TO_EMAIL` marked `[spam]`, never to the team. TODO(dustin): the Claude API key
-  and `SPAM_TO_EMAIL` in Vercel Production.
+  Flagged submissions go to `SPAM_TO_EMAIL` (Dustin's ePW address, Production and Preview) marked `[spam]`, never
+  to the team. TODO(dustin): the Claude API key in Vercel Production.
 - Email platform / CRM: none found on the WordPress site.
-- Analytics IDs (production only): the WordPress site loads Google tag `GT-K4VMCWDN`. TODO(dustin): confirm
-  it should carry over (set `NEXT_PUBLIC_GA_ID` in Vercel Production).
+- Analytics (Dustin, 2026-12-03: carry it over): Google tag `GT-K4VMCWDN`, the WordPress site's, as `NEXT_PUBLIC_GA_ID`
+  in Vercel Production only. It loads only on epublishingworks.com and www (`PRODUCTION_HOSTS`, read by
+  `src/lib/analytics.ts`), so the private vercel.app production address never counts visits.
 
 ## Data
 

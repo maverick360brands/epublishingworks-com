@@ -33,10 +33,10 @@ export async function POST(request: Request) {
   const subject = `Website message from ${data.name}`;
   const verdict = await checkSpam("contact", data);
   if (verdict.kind !== "ok") {
-    await deliverSpam("contact", subject, rows, verdict.reasons);
+    await deliverSpam("contact", subject, rows, verdict.reasons, request.headers.get("host"));
     return Response.json({ ok: true });
   }
-  const result = await sendFormEmail({ subject, html: rowsToHtml(rows), replyTo: data.email });
+  const result = await sendFormEmail({ subject, html: rowsToHtml(rows), replyTo: data.email, host: request.headers.get("host") });
   if (result === "failed") return Response.json({ error: "Your message wasn't sent. Please try again, or call us at 866-846-5123." }, { status: 502 });
   return Response.json({ ok: true });
 }

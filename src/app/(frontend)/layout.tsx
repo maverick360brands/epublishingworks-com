@@ -4,6 +4,7 @@ import "../globals.css";
 import { fontClassName } from "../fonts";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
+import { gaLoader } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -44,14 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
-        {/* Production only: staging and previews never load analytics. */}
+        {/* Production only, and only on the site's own domain: staging, previews and the private
+            *.vercel.app address never load analytics. */}
         {site.ga4Id && process.env.VERCEL_ENV === "production" ? (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga4Id}');`}
-            </Script>
-          </>
+          <Script id="ga4" strategy="afterInteractive">
+            {gaLoader(site.ga4Id)}
+          </Script>
         ) : null}
       </body>
     </html>

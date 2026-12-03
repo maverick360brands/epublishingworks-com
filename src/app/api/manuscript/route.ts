@@ -72,10 +72,10 @@ export async function POST(request: Request) {
   const subject = `Manuscript submission${kind}: ${data.title} (${data.firstName} ${data.lastName})`;
   const verdict = await checkSpam("manuscript", data);
   if (verdict.kind !== "ok") {
-    await deliverSpam("manuscript", subject, rows, verdict.reasons);
+    await deliverSpam("manuscript", subject, rows, verdict.reasons, request.headers.get("host"));
     return Response.json({ ok: true });
   }
-  const result = await sendFormEmail({ subject, html: rowsToHtml(rows), replyTo: data.email });
+  const result = await sendFormEmail({ subject, html: rowsToHtml(rows), replyTo: data.email, host: request.headers.get("host") });
   if (result === "failed") return Response.json({ error: "Your submission wasn't sent. Please try again in a few minutes." }, { status: 502 });
   return Response.json({ ok: true });
 }
